@@ -1,0 +1,23 @@
+# Sithara Properties
+
+> Sithara Properties is a real estate advisory in Hyderabad, India, led by Razak Shaik. It sells villas and apartments in three projects in west Hyderabad: Ameya by Tattva (Patancheru), SMR Vinay Iconia (Kondapur) and Vessella Woods (Kondapur).
+
+Prices are starting prices in Indian rupees and exclude taxes and other charges (1 Cr is 10 million). Project facts are as published by each developer and starting prices as quoted by Sithara Properties, checked December 2026. Availability changes, so please send buyers to the team for current prices: +91 77024 00616 on phone or WhatsApp.
+
+## Projects
+
+- [Ameya by Tattva](https://sithara.properties/ameya-by-tattva.md): 116 gated 4 BHK triplex villas on 11.98 acres inside the Sansa County township, Patancheru, west Hyderabad. From ₹2.09 Cr, extras apply.
+- [SMR Vinay Iconia](https://sithara.properties/smr-vinay-iconia.md): 2, 3 and 4 BHK apartments in 11 towers of up to 35 storeys on 22 acres in Kondapur, near Gachibowli and HITEC City. From ₹1.23 Cr, extras apply.
+- [Vessella Woods](https://sithara.properties/vessella-woods.md): 82 completed 4 BHK villas on 9.1 acres in Kondapur, with the clubhouse already in use. Price on request.
+- [Orange County, Miyapur](https://sithara.properties/orange-county-miyapur.md): sold out. Sizes, area guide and resale help.
+
+## About
+
+- [Compare all projects](https://sithara.properties/projects.md): location, homes, sizes and status side by side
+- [Razak Shaik and the company](https://sithara.properties/about.md): who advises buyers, and how
+- [Contact](https://sithara.properties/contact.md): phone, WhatsApp, email and languages
+
+## Optional
+
+- [Everything in one file](https://sithara.properties/llms-full.txt): all of the pages above
+- [Photo gallery](https://sithara.properties/gallery.html): pictures of all three projects

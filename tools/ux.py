@@ -1,6 +1,6 @@
 """Interactive pieces shared by the pages: project identities, home hero, home finder,
 commute map, floor-plan explorer, day/dusk slider, chapter navigation and page endings."""
-import json, math, os
+import json, math, os, re
 from html import escape
 from parts import SITE, PHONE, WA_SVG, img, big, variants, icon, wa  # noqa
 
@@ -58,8 +58,8 @@ def hero_worlds():
   <div class="bg stage">%s<div class="seam"></div></div>
   <div class="wrap">
     <a class="resume" hidden href="#"><span>Welcome back</span> <b></b> →</a>
-    <h1 class="wh"><span class="sr">Live in the garden, the skyline or the woods. Premium homes in Hyderabad.</span><span aria-hidden="true"><span class="w1 fade-up">Live in the</span><span class="wword">%s</span></span></h1>
-    <p class="lead fade-up d2">Three remarkable homes in west Hyderabad, and one advisor who knows every plan, facing and price by heart.</p>
+    <h1 class="wh"><span class="sr">Villas and apartments in west Hyderabad: live in the garden, the skyline or the woods.</span><span aria-hidden="true"><span class="w1 fade-up">Live in the</span><span class="wword">%s</span></span></h1>
+    <p class="lead fade-up d2">Villas and apartments for sale in Kondapur and Patancheru, and one advisor who knows every plan, facing and price by heart.</p>
     <div class="btns fade-up d3"><a class="btn wgo" href="%s"><span class="wgs">Step inside </span><span class="wgn">%s</span> <span class="arr">→</span></a><a class="btn ghost" href="#find">Help me choose</a></div>
   </div>
   <div class="doors"><div class="wrap">%s</div></div>
@@ -75,7 +75,7 @@ def stack():
   <div class="wbg" data-vt>%s</div>
   <div class="winfo">
     <div class="wtop"><span class="badge%s" style="position:static">%s</span><span class="wplace">%s</span></div>
-    <div class="wmid"><h3><a href="%s"><small>The %s</small>%s</a></h3>
+    <div class="wmid"><h3><a href="%s"><small>The %s</small> %s</a></h3>
       <p class="wline"><b>%s</b> %s</p></div>
     <dl class="wfacts">%s</dl>
     <div class="btns"><a class="btn sm" href="%s" data-vtlink>Explore %s <span class="arr">→</span></a></div>
@@ -113,61 +113,102 @@ def finder():
 </section>''' % (STAR, steps, wa('Hello Sithara Properties, please help me choose a home.'), _json(data))
 
 
-# ---------- Commute map (true positions, real road routes) ----------
-LON0, LON1, LAT0, LAT1 = 78.245, 78.412, 17.402, 17.612
-MW = 640
-_k = MW / ((LON1 - LON0) * math.cos(math.radians(17.5)))
-MH = round((LAT1 - LAT0) * _k)
+# ---------- Commute map (true positions, real roads) ----------
+# tools/data/city.json holds the outline of Hyderabad and routes.json the drives, both on one
+# grid: 1 unit = 10 m from 78.10 E, 17.72 N. A frame is the part of that grid the map shows.
+MW, MH = 640, 842
 
 
-def _xy(lon, lat):
-    return round((lon - LON0) * math.cos(math.radians(17.5)) * _k, 1), round((LAT1 - lat) * _k, 1)
+def _xy(la, lo):
+    return round((lo - 78.10) * math.cos(math.radians(17.45)) * 11132), round((17.72 - la) * 11065)
 
 
-DEST = ['hitec', 'gachi', 'fin', 'micro', 'inorbit', 'amb', 'metro']
+def _frame(cx, cy, width):
+    z = MW / width
+    return [round(z, 4), round(MW / 2 - cx * z, 1), round(MH / 2 - cy * z, 1)]
 
 
-def km(o, d):
-    return round(load('routes.json')['routes'][o + '|' + d]['km'])
+FRAMES = {'west': _frame(2400, 2440, 2120), 'city': _frame(3790, 3500, 5650), 'air': _frame(2830, 3480, 3900)}
+DEST = ['hitec', 'gachi', 'fin', 'micro', 'inorbit', 'amb', 'metro', 'air']
+
+# (x, y, angle, anchor, offset x, offset y, frames it shows in, style, words)
+LABELS = [
+    (1570, 2713, 81, 'middle', 0, 19, 'west air', 'road', 'Outer Ring Road'),
+    (5330, 5245, -32, 'middle', 0, 20, 'city', 'road', 'Outer Ring Road'),
+    (2075, 2310, 25, 'middle', 0, -13, 'west', 'road', 'Mumbai Highway, NH 65'),
+    (2770, 3200, 41, 'middle', 0, 20, 'west', 'road', 'Old Mumbai Highway'),
+    (1040, 1815, 0, 'start', 0, 34, 'city', 'way', 'to Mumbai'),
+    (4090, 760, 0, 'start', 12, 0, 'city', 'way', 'to Nagpur'),
+    (6560, 2890, 0, 'end', 0, -14, 'city', 'way', 'to Warangal'),
+    (6560, 4570, 0, 'end', 0, 24, 'city', 'way', 'to Vijayawada'),
+    (3975, 6120, 0, 'start', 12, 0, 'city', 'way', 'to Srisailam'),
+    (2170, 5939, 0, 'end', -10, 0, 'city air', 'way', 'to Bengaluru'),
+    (2110, 3790, 0, 'middle', 0, 0, 'west city air', 'lake', 'Osman Sagar'),
+    (2690, 4560, 0, 'middle', 0, 0, 'city air', 'lake', 'Himayat Sagar'),
+    (3965, 3290, 0, 'start', 16, 4, 'city air', 'lake', 'Hussain Sagar'),
+    (1770, 2117, 0, 'end', -14, 22, 'west', 'area', 'Patancheru'),
+    (2790, 2470, 0, 'middle', 0, -12, 'west', 'area', 'Miyapur'),
+    (3215, 2515, 0, 'start', 12, -6, 'west', 'area', 'Kukatpally'),
+    (3300, 3185, 0, 'middle', 0, 0, 'west', 'area', 'Jubilee Hills'),
+    (2360, 3515, 0, 'middle', 0, 14, 'west', 'area', 'Kokapet'),
+    (3979, 3966, 0, 'start', 10, 5, 'city air', 'area', 'Charminar'),
+    (4265, 3150, 0, 'start', 8, -6, 'city', 'area', 'Secunderabad'),
+]
+
+
+def _end(path):
+    n = [int(v) for v in re.findall(r'-?\d+', path)]
+    return sum(n[0::2]), sum(n[1::2])
+
+
+def _at(x, y, f):
+    return 'translate(%s %s)' % (round(x * f[0] + f[1], 1), round(y * f[0] + f[2], 1))
 
 
 def commute():
-    R = load('routes.json')
-    faint, live, pins, dests = '', '', '', ''
+    R, C = load('routes.json'), load('city.json')
+    west = FRAMES['west']
+    live = ''.join('<path class="rt%s" data-d="%s" pathLength="1" d="%s"/>' % (' on' if d == 'hitec' else '', d, R['routes'][w['key'] + '|' + d]['d']) for d in DEST for w in WORLDS)
+    names = ''.join('<g data-x="%s" data-y="%s" transform="%s" class="mlb %s" data-in="%s"><text%s x="%s" y="%s" text-anchor="%s">%s</text></g>' % (
+        x, y, _at(x, y, west), kind, frames, ' transform="rotate(%s)"' % ang if ang else '', dx, dy, an, words) for x, y, ang, an, dx, dy, frames, kind, words in LABELS)
+    off = {'hitec': (13, -8, 'start'), 'inorbit': (13, 17, 'start'), 'amb': (13, -6, 'start'), 'metro': (13, 18, 'start'), 'gachi': (13, 5, 'start'), 'micro': (-13, 6, 'end'), 'fin': (13, 6, 'start'), 'air': (14, 0, 'start')}
+    dests = pins = ''
     for d in DEST:
-        for w in WORLDS:
-            pts = [_xy(*p) for p in R['routes'][w['key'] + '|' + d]['line']]
-            path = 'M' + 'L'.join('%s %s' % p for p in pts)
-            faint += '<path d="%s"/>' % path
-            live += '<path class="rt" data-d="%s" data-o="%s" pathLength="1" d="%s"/>' % (d, w['key'], path)
-        n, la, lo = R['dest'][d]
-        x, y = _xy(lo, la)
-        lab = {'hitec': (12, -8, 'start'), 'inorbit': (12, 16, 'start'), 'amb': (12, -6, 'start'), 'metro': (12, 4, 'start'), 'gachi': (12, 5, 'start'), 'micro': (-12, 6, 'end'), 'fin': (12, 8, 'start')}[d]
-        dests += '<g class="dst" data-d="%s"><circle cx="%s" cy="%s" r="4"/><text x="%s" y="%s" text-anchor="%s">%s</text></g>' % (d, x, y, x + lab[0], y + lab[1], lab[2], n)
-    off = {'ameya': (18, -6, 'start'), 'iconia': (-18, 6, 'end'), 'vessella': (-18, -4, 'end')}
+        n = R['dest'][d][0]; x, y = _end(R['routes']['iconia|' + d]['d']); dx, dy, an = off[d]
+        dests += '<g data-x="%s" data-y="%s" transform="%s" class="dst%s" data-d="%s"><circle r="4"/><text x="%s" y="%s" text-anchor="%s">%s</text></g>' % (x, y, _at(x, y, west), ' on' if d == 'hitec' else '', d, dx, dy, an, n)
+    side = {'ameya': (18, -6, 'start'), 'iconia': (-18, 8, 'end'), 'vessella': (-18, -6, 'end')}
     for w in WORLDS:
-        la, lo = R['origins'][w['key']]
-        x, y = _xy(lo, la); ox, oy, an = off[w['key']]
-        pins += '<a href="%s" class="mst" aria-label="%s, %s"><g transform="translate(%s %s)"><circle class="pulse" r="10"/><path d="M0-13c1 7.8 5.2 12 13 13-7.8 1-12 5.2-13 13-1-7.8-5.2-12-13-13C-5.2-1-1-5.2 0-13z"/></g><text class="pl" x="%s" y="%s" text-anchor="%s">The %s</text><text class="ps" x="%s" y="%s" text-anchor="%s">%s</text></a>' % (
-            w['file'], w['name'], w['place'], x, y, x + ox, y + oy, an, w['word'], x + ox, y + oy + 17, an, w['name'])
+        x, y = _xy(*R['origins'][w['key']]); dx, dy, an = side[w['key']]
+        pins += '<a href="%s" class="mst" data-x="%s" data-y="%s" transform="%s"><circle class="pulse" r="10"/><path d="M0-13c1 7.8 5.2 12 13 13-7.8 1-12 5.2-13 13-1-7.8-5.2-12-13-13C-5.2-1-1-5.2 0-13z"/><text class="pl" x="%s" y="%s" text-anchor="%s">The %s</text><text class="ps" x="%s" y="%s" text-anchor="%s">%s, <tspan data-km="%s">%d km</tspan></text></a>' % (
+            w['file'], x, y, _at(x, y, west), dx, dy, an, w['word'], dx, dy + 18, an, w['name'], w['key'], km(w['key'], 'hitec'))
     chips = ''.join('<button type="button" data-d="%s" aria-pressed="%s">%s</button>' % (d, 'true' if d == 'hitec' else 'false', R['dest'][d][0]) for d in DEST)
     rows = ''.join('<li data-o="%s"><a href="%s"><b>The %s</b><small>%s</small></a><i><s></s></i><span><b>%d</b> km</span></li>' % (w['key'], w['file'], w['word'], w['name'], km(w['key'], 'hitec')) for w in WORLDS)
-    data = {d: {w['key']: km(w['key'], d) for w in WORLDS} for d in DEST}
+    far = ''.join('<radialGradient id="far-%s" gradientUnits="userSpaceOnUse" cx="3800" cy="3480" r="4200"><stop offset=".6" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (k, c, c) for k, c in (('g', '#c9a45c'), ('w', '#8fb3bd')))
+    data = {'km': {d: {w['key']: km(w['key'], d) for w in WORLDS} for d in DEST}, 'frames': FRAMES}
     return '''<section class="sec dark2 commute" id="locations" data-commute aria-labelledby="com-h">
   <div class="wrap cgrid">
-    <div class="cmap"><svg viewBox="0 0 %d %d" role="img" aria-labelledby="cmt"><title id="cmt">Map of west Hyderabad with the three projects and the road routes to major workplaces and landmarks.</title>
-      <g class="faint">%s</g><g class="live">%s</g>%s%s</svg></div>
-    <div class="cside">
+    <div class="cmap"><svg viewBox="0 0 %d %d" data-at="west" style="--z:%s" role="group" aria-labelledby="cmt"><title id="cmt">Map of Hyderabad: the Outer Ring Road, the highways, metro lines and lakes, with the three projects in the west and the drive from each to the place you pick.</title>
+      <defs>%s</defs>
+      <g class="geo" transform="translate(%s %s) scale(%s)" stroke="#c9a45c" aria-hidden="true"><path class="ring" pathLength="1" d="%s"/><g stroke="url(#far-w)"><path class="riv" d="%s"/></g><path class="lake" stroke="#8fb3bd" d="%s"/><g stroke="url(#far-g)"><path class="st" d="%s"/><path class="rd" d="%s"/><path class="hw" d="%s"/></g><g stroke="#efe6d2"><path class="mt" d="%s"/><path class="rw" d="%s"/></g><g stroke="#ecd39a">%s</g></g>
+      <g aria-hidden="true">%s%s</g>%s</svg>
+      <button type="button" class="czoom" aria-pressed="false">Whole city</button></div>
+    <div class="chead">
       <span class="eyebrow" data-r>Your day, mapped</span>
       <h2 class="h2" id="com-h" style="margin:22px 0 20px" data-r data-d="1">Home is a place. <span class="gold it">It is also a distance.</span></h2>
       <p class="lead" data-r data-d="2">Pick the place you go to most and follow the road home.</p>
       <div class="chips" role="group" aria-label="Destination" data-r data-d="2">%s</div>
+    </div>
+    <div class="cside">
       <ul class="crow" aria-live="polite" data-r data-d="3">%s</ul>
-      <p class="note">Approximate road distance. Routes © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+      <p class="note">Approximate road distance. Map and routes © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
       <script type="application/json" id="com-data">%s</script>
     </div>
   </div>
-</section>''' % (MW, MH, faint, live, dests, pins, chips, rows, _json(data))
+</section>''' % (MW, MH, west[0], far, west[1], west[2], west[0], C['ring'], C['river'], C['lakes'], C['streets'], C['roads'], C['highways'], C['metro'], C['runway'], live, names, dests, pins, chips, rows, _json(data))
+
+
+def km(o, d):
+    return round(load('routes.json')['routes'][o + '|' + d]['km'])
 
 
 # ---------- Floor-plan explorer ----------

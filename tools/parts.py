@@ -105,23 +105,36 @@ def icon(k):
 NAV = [('index.html', 'Home'), ('projects.html', 'Projects'), ('index.html#find', 'Find your home'), ('about.html', 'About Razak'), ('gallery.html', 'Gallery'), ('contact.html', 'Contact')]
 
 ORG = {
-    '@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': SITE + '/#org',
+    '@type': 'RealEstateAgent', '@id': SITE + '/#org',
     'name': 'Sithara Properties', 'alternateName': 'Sithara Properties Hyderabad', 'url': SITE + '/',
-    'logo': SITE + '/assets/img/sithara-logo.png', 'image': SITE + '/assets/og/og-home.jpg',
+    'logo': {'@type': 'ImageObject', '@id': SITE + '/#logo', 'url': SITE + '/assets/img/sithara-logo.png', 'caption': 'Sithara Properties'}, 'image': SITE + '/assets/og/og-home.jpg',
     'description': 'Hyderabad real estate advisory for premium villas and high-rise residences. Authorised sales partner for Ameya by Tattva, SMR Vinay Iconia and Vessella Woods.',
     'slogan': 'Discover | Invest | Own', 'telephone': '+91-77024-00616', 'email': EMAIL,
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Hyderabad', 'addressRegion': 'Telangana', 'addressCountry': 'IN'},
-    'areaServed': {'@type': 'City', 'name': 'Hyderabad'},
+    'areaServed': [{'@type': 'City', 'name': 'Hyderabad'}] + [{'@type': 'Place', 'name': n + ', Hyderabad'} for n in ('Kondapur', 'Gachibowli', 'HITEC City', 'Patancheru', 'Miyapur')],
     'founder': {'@type': 'Person', '@id': SITE + '/about.html#razak', 'name': 'Razak Shaik'},
     'knowsLanguage': ['en', 'hi', 'te'],
     'contactPoint': {'@type': 'ContactPoint', 'telephone': '+91-77024-00616', 'contactType': 'sales', 'areaServed': 'IN', 'availableLanguage': ['English', 'Hindi', 'Telugu']},
 }
 
 
-def head(title, desc, path, og='og-home.jpg', ld=None, preload=None, og_alt='Sithara Properties, Hyderabad'):
+WEBSITE = {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'Sithara Properties', 'publisher': {'@id': SITE + '/#org'}, 'inLanguage': 'en-IN'}
+MD_PAGES = ['index', 'projects', 'ameya-by-tattva', 'smr-vinay-iconia', 'vessella-woods', 'orange-county-miyapur', 'about', 'contact']
+
+
+def head(title, desc, path, og='og-home.jpg', ld=None, preload=None, og_alt='Sithara Properties, Hyderabad', kind='WebPage', extra=None):
     url = SITE + '/' + ('' if path == 'index.html' else path)
-    lds = [ORG] + (ld or [])
-    ldjson = ''.join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in lds)
+    page = {'@type': kind, '@id': url, 'url': url, 'name': title, 'description': desc, 'isPartOf': {'@id': SITE + '/#site'}, 'publisher': {'@id': SITE + '/#org'}, 'inLanguage': 'en-IN',
+            'dateModified': '@@MOD@@', 'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + '/assets/og/' + og, 'width': 1200, 'height': 630, 'caption': og_alt}}
+    nodes = [ORG, WEBSITE, page] + (ld or [])
+    for n in nodes:
+        if n['@type'] == 'BreadcrumbList':
+            n['@id'] = url + '#crumbs'; page['breadcrumb'] = {'@id': n['@id']}
+    page.update(extra or {})
+    # the error page has no address of its own, so it describes nothing
+    ldjson = '' if path == '404.html' else '<script type="application/ld+json">%s</script>\n' % json.dumps({'@context': 'https://schema.org', '@graph': nodes}, ensure_ascii=False, separators=(',', ':'))
+    stem = path[:-5]
+    md = '<link rel="alternate" type="text/markdown" href="%s/%s.md">\n<link rel="describedby" type="text/plain" href="%s/llms.txt">\n' % (SITE, stem, SITE) if stem in MD_PAGES else ''
     pre = ''
     if preload:
         for (href, srcset, sizes, media) in preload:
@@ -154,7 +167,8 @@ def head(title, desc, path, og='og-home.jpg', ld=None, preload=None, og_alt='Sit
 <meta name="twitter:image" content="%(site)s/assets/og/%(og)s">
 <meta name="geo.region" content="IN-TG">
 <meta name="geo.placename" content="Hyderabad">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+%(md)s<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/corm.woff2" as="font" type="font/woff2" crossorigin>
@@ -163,10 +177,10 @@ def head(title, desc, path, og='og-home.jpg', ld=None, preload=None, og_alt='Sit
 <script>document.documentElement.className+=' js'</script>
 <script src="assets/js/site.js?v=%(ver)s" defer></script>
 %(ld)s</head>
-''' % dict(title=title, desc=desc, url=url, og=og, site=SITE, pre=pre, ld=ldjson, ver=VERSION, og_alt=og_alt)
+''' % dict(title=title, desc=desc, url=url, og=og, site=SITE, pre=pre, ld=ldjson, md=md, ver=VERSION, og_alt=og_alt)
 
 
-VERSION = '2'
+VERSION = '3'
 
 
 def _mega():
@@ -209,15 +223,15 @@ def footer():
         <p>A Hyderabad real estate advisory for premium villas and high-rise residences, led by Razak Shaik.</p>
       </div>
       <div>
-        <h4>Projects</h4>
+        <p class="fh">Projects</p>
         <ul><li><a href="ameya-by-tattva.html">Ameya by Tattva</a></li><li><a href="smr-vinay-iconia.html">SMR Vinay Iconia</a></li><li><a href="vessella-woods.html">Vessella Woods</a></li><li><a href="orange-county-miyapur.html">Orange County <span class="muted">(sold out)</span></a></li></ul>
       </div>
       <div>
-        <h4>Explore</h4>
+        <p class="fh">Explore</p>
         <ul><li><a href="projects.html">All projects</a></li><li><a href="about.html">About Razak</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#locations">Locations</a></li><li><a href="contact.html">Contact</a></li></ul>
       </div>
       <div>
-        <h4>Talk to us</h4>
+        <p class="fh">Talk to us</p>
         <ul><li><a href="tel:+%(p)s">%(pd)s</a></li><li><a href="%(wa)s" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:%(e)s">%(e)s</a></li><li>Hyderabad, Telangana</li><li class="muted">English · हिन्दी · తెలుగు</li></ul>
       </div>
     </div>
@@ -285,7 +299,7 @@ def breadcrumb_ld(items):
     el = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}]
     for i, (h, t) in enumerate(items):
         el.append({'@type': 'ListItem', 'position': i + 2, 'name': t, 'item': SITE + '/' + h})
-    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': el}
+    return {'@type': 'BreadcrumbList', 'itemListElement': el}
 
 
 # ---------- Line-art graphics ----------

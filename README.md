@@ -11,12 +11,19 @@ Website for Sithara Properties, served by GitHub Pages from the `docs/` folder a
   python3 tools/build.py
   ```
 
-  Python 3 only, no dependencies. It rewrites the pages in `docs/`, plus `sitemap.xml`, `robots.txt` and `site.webmanifest`.
+  Python 3 only, no dependencies. It rewrites the pages in `docs/`, plus the Markdown copies, `llms.txt`, `sitemap.xml`, `robots.txt` and `site.webmanifest`.
 - Images live in `docs/assets/img` as `<name>-<width>.webp`. Pages pick every width automatically for responsive `srcset`.
-- Floor plans live in `docs/assets/plans`, listed in `tools/data/iconia_plans.json` and `tools/data/woods_plans.json`. Road distances and route lines are in `tools/data/routes.json` (from OpenStreetMap, credit required on the page).
+- Floor plans live in `docs/assets/plans`, listed in `tools/data/iconia_plans.json` and `tools/data/woods_plans.json`. Road distances and route lines are in `tools/data/routes.json`, and the outline of Hyderabad behind them in `tools/data/city.json` (both from OpenStreetMap, credit required on the page).
 - After editing the CSS or JS, raise `VERSION` in `tools/parts.py` so returning visitors get the new file.
 - Share images (OpenGraph, 1200x630) are in `docs/assets/og`.
 - Fonts (Cormorant Garamond and Montserrat, OFL) are self-hosted in `docs/assets/fonts`.
+
+## Search engines and AI assistants
+
+- `tools/seo.py` holds the project facts used in structured data, the buyer questions, the Markdown copies (`docs/*.md`), `llms.txt` and `llms-full.txt`. If you change a price or size on a page, change it there too. The build stops when the two disagree.
+- The sitemap date of a page moves only when its content changes. The hashes are in `tools/data/lastmod.json`, so commit that file.
+- `docs/.nojekyll` must stay. Without it GitHub Pages would turn the `.md` files into web pages.
+- After a change reaches `main`, `.github/workflows/indexnow.yml` tells Bing and other IndexNow engines which pages changed. Google does not use IndexNow and reads the sitemap.
 
 ## Adding Razak's photo
 
