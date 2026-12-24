@@ -8,6 +8,7 @@ No dependencies beyond Python 3. Images live in docs/assets/img as <name>-<width
 import os, json
 from parts import *  # noqa
 from ux import *  # noqa
+import seo
 
 OUT = DOCS
 pages = {}
@@ -87,17 +88,16 @@ def all_projects():
 # =====================================================================
 # Home
 # =====================================================================
-home_ld = [{'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'Sithara Properties', 'publisher': {'@id': SITE + '/#org'}, 'inLanguage': 'en-IN'}]
 page('index.html', head(
-    'Sithara Properties | Premium Villas & Apartments in Hyderabad',
-    'Live in the garden, the skyline or the woods. Explore Ameya by Tattva, SMR Vinay Iconia and Vessella Woods in west Hyderabad with Razak Shaik and Sithara Properties.',
-    'index.html', 'og-home.jpg', home_ld, hero_preload('ameya-street', 'ameya-street-m'), 'Jacaranda-lined avenue at Ameya by Tattva, presented by Sithara Properties')
+    'Villas & Apartments in West Hyderabad | Sithara Properties',
+    'Villas and apartments for sale in Kondapur and Patancheru. See Ameya by Tattva, SMR Vinay Iconia and Vessella Woods with one trusted Hyderabad advisor.',
+    'index.html', 'og-home.jpg', None, hero_preload('ameya-street', 'ameya-street-m'), 'Jacaranda-lined avenue at Ameya by Tattva, presented by Sithara Properties', extra={'about': {'@id': SITE + '/#org'}})
     + header('index.html') + '''<main id="main">
 %(hero)s
 
 <section class="means">
   <div class="wrap">%(star)s
-    <p data-light>Sitara means <span class="gold it">star.</span> For as long as people have travelled, a star is how they found their way home.</p>
+    <p data-light>Sithara means <span class="gold it">star.</span> For as long as people have travelled, a star is how they found their way home.</p>
     <p class="by" data-r>That is the job we gave ourselves. We represent a handful of homes, we know each one down to the facing of the kitchen, and we walk with you until the key is in your hand.</p>
   </div>
 </section>
@@ -165,11 +165,11 @@ cmp_rows = [
     ('orange', 'Miyapur', '2 & 3 BHK apartments', '1,210 to 1,470 sq.ft.', 'Sold out'),
 ]
 cmp = ''.join('<tr><td><a href="%s"><b style="font:500 21px var(--serif)">%s</b></a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (P[k]['file'], P[k]['name'], a, b, c or '—', s) for k, a, b, c, s in cmp_rows)
-items_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Projects represented by Sithara Properties', 'itemListElement': [
+items_ld = {'@type': 'ItemList', 'name': 'Projects represented by Sithara Properties', 'itemListElement': [
     {'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/' + P[k]['file'], 'name': P[k]['name']} for i, k in enumerate(['ameya', 'iconia', 'vessella', 'orange'])]}
-page('projects.html', head('Projects in Hyderabad | Villas & Apartments | Sithara Properties',
-                           'Compare the projects Sithara Properties represents in Hyderabad: Ameya by Tattva villas in Patancheru, SMR Vinay Iconia in Kondapur and Vessella Woods.',
-                           'projects.html', 'og-home.jpg', [items_ld, breadcrumb_ld([('projects.html', 'Projects')])])
+page('projects.html', head('Villas & Flats for Sale in Hyderabad | Sithara Properties',
+                           'Compare villas in Patancheru and Kondapur with apartments in Kondapur: Ameya by Tattva, SMR Vinay Iconia and Vessella Woods, by size, status and location.',
+                           'projects.html', 'og-home.jpg', [items_ld, breadcrumb_ld([('projects.html', 'Projects')])], kind='CollectionPage')
      + header('projects.html') + '''<main id="main">
 <section class="hero short">
   <div class="wrap">
@@ -216,11 +216,11 @@ specs = [
     ('Bathrooms & kitchen', ['EWC, CP fittings and wall-mounted wash basin', 'Single-lever wall mixer and shower', 'Geyser provision in all bathrooms', 'Five kitchen power points for chimney, refrigerator, microwave, mixer and purifier']),
     ('Water & safety', ['Water treatment plant for borewell supply', 'Hydro-pneumatic water supply across the project', 'Sewage treatment plant with treated water reused for landscaping and flushing', 'Rainwater harvesting', 'CCTV at the main entry and exit']),
 ]
-ameya_ld = {'@context': 'https://schema.org', '@type': 'GatedResidenceCommunity', '@id': SITE + '/ameya-by-tattva.html#project', 'name': 'Ameya by Tattva',
+ameya_ld = {'@type': 'GatedResidenceCommunity', '@id': SITE + '/ameya-by-tattva.html#project', 'name': 'Ameya by Tattva',
             'description': '116 exclusive 4 BHK triplex villas on 11.98 acres inside Sansa County integrated township, Patancheru, Hyderabad. TS RERA P01100011014.',
             'url': SITE + '/ameya-by-tattva.html', 'image': [SITE + '/' + big('ameya-street'), SITE + '/' + big('ameya-gate'), SITE + '/' + big('ameya-aerial')],
             'address': {'@type': 'PostalAddress', 'streetAddress': 'Sansa County', 'addressLocality': 'Patancheru, Hyderabad', 'addressRegion': 'Telangana', 'addressCountry': 'IN'},
-            'numberOfAccommodationUnits': 116, 'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': n, 'value': True} for _, n in club[:8]],
+            'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': n, 'value': True} for _, n in club[:8]],
             'containedInPlace': {'@type': 'Place', 'name': 'Sansa County integrated township'}}
 gallery_items = [('ameya-gate', 'The Ameya gateway'), ('ameya-street', 'Jacaranda avenue'), ('ameya-villa-east', 'East-facing villa'), ('ameya-villa-west', 'West-facing villa'), ('ameya-clubhouse', 'The clubhouse'),
                  ('ameya-pool', 'Pool deck'), ('ameya-kids', 'Children\'s play area'), ('ameya-gym', 'Gym'), ('ameya-yoga', 'Yoga studio'), ('ameya-pickleball', 'Pickleball court'), ('ameya-banquet', 'Banquet hall'), ('ameya-aerial', 'Aerial view')]
@@ -239,17 +239,17 @@ def plan_panel(pid, facing, rows, total, imgs, hidden):
 </div>''' % (pid, pid, ' hidden' if hidden else '', figs, facing, tr, total, wa('Hello Sithara Properties, please share the detailed %s-facing floor plans for Ameya by Tattva.' % facing.lower()))
 
 
-page('ameya-by-tattva.html', head('Ameya by Tattva | 4 BHK Triplex Villas, Patancheru, Hyderabad | Sithara Properties',
-                                  'Ameya by Tattva: 116 exclusive 4 BHK triplex villas on 267 sq.yd. plots inside Sansa County, Patancheru. 21,800+ sq.ft. clubhouse, 2,100 sq.yd. central park. From ₹2.09 Cr*. TS RERA P01100011014.',
-                                  'ameya-by-tattva.html', 'og-ameya.jpg', [ameya_ld, breadcrumb_ld([('projects.html', 'Projects'), ('ameya-by-tattva.html', 'Ameya by Tattva')])],
-                                  hero_preload('ameya-gate', 'ameya-gate-m'), 'The Ameya by Tattva gateway at sunset')
+page('ameya-by-tattva.html', head('Ameya by Tattva: 4 BHK Villas in Patancheru from ₹2.09 Cr*',
+                                  '116 triplex villas on 267 sq.yd. plots in Sansa County, Patancheru. See floor plans, price, clubhouse, drive times and TS RERA P01100011014.',
+                                  'ameya-by-tattva.html', 'og-ameya.jpg', seo.project_ld('ameya', ameya_ld, [('Ameya by Tattva', 'P01100011014')], gallery_items) + [breadcrumb_ld([('projects.html', 'Projects'), ('ameya-by-tattva.html', 'Ameya by Tattva')])],
+                                  hero_preload('ameya-gate', 'ameya-gate-m'), 'The Ameya by Tattva gateway at sunset',
+                                  kind='RealEstateListing', extra={'mainEntity': {'@id': SITE + '/ameya-by-tattva.html#project'}, 'offers': {'@type': 'AggregateOffer', 'lowPrice': 20900000, 'priceCurrency': 'INR', 'offerCount': 116, 'offeredBy': {'@id': SITE + '/#org'}, 'description': 'Starting price. Facing premium, amenities, GST and other charges are extra.'}})
      + header('projects.html', project='Ameya by Tattva') + '''<main id="main">
 <section class="hero sub">
   <div class="bg">%(hero)s</div>
   <div class="wrap">
     %(crumbs)s
-    <span class="eyebrow fade-up">By Tattva Developers · Sansa County, Patancheru</span>
-    <h1 class="h1 lines"><span class="ln"><span>The garden</span></span><span class="ln"><span class="gold it">within the grove.</span></span></h1>
+    <h1 class="h1 lines"><span class="h1n fade-up">Ameya by Tattva, Patancheru</span> <span class="ln"><span>The garden</span></span><span class="ln"><span class="gold it">within the grove.</span></span></h1>
     <p class="lead fade-up d2">116 exclusive 4 BHK triplex villas, set inside Hyderabad's first and largest integrated township.</p>
     <div class="btns fade-up d3"><a class="btn" href="#enquire">Book a private visit <span class="arr">→</span></a><a class="btn ghost" href="#plans">See floor plans</a></div>
   </div>
@@ -345,7 +345,7 @@ page('ameya-by-tattva.html', head('Ameya by Tattva | 4 BHK Triplex Villas, Patan
         <div data-gallery data-r data-d="3" style="margin-top:30px"><a href="%(loc_big)s" data-lb data-cap="Ameya location map (not to scale)" class="frame r32" style="display:block;cursor:zoom-in;background:#fff">%(locimg)s</a></div>
         <p class="note" style="margin-top:12px">Travel times as per Google Maps. Map not to scale.</p>
       </div>
-      <div data-r data-d="2"><table class="times">%(conn)s</table></div>
+      <div data-r data-d="2">%(conn)s</div>
     </div>
   </div>
 </section>
@@ -363,6 +363,7 @@ page('ameya-by-tattva.html', head('Ameya by Tattva | 4 BHK Triplex Villas, Patan
   </div>
 </section>
 
+%(faq)s
 %(recap)s
 %(enq)s
 %(next)s
@@ -385,10 +386,10 @@ page('ameya-by-tattva.html', head('Ameya by Tattva | 4 BHK Triplex Villas, Patan
            mosaic=''.join('<a href="%s" data-lb data-cap="%s" class="%s">%s</a>' % (big(n), c, cls, img(n, c, '(max-width:760px) 50vw, 40vw'))
                           for (n, c), cls in zip(gallery_items[:8], ['m-a wide', 'm-b', 'm-c', 'm-d', 'm-e', 'm-f wide', 'm-g', 'm-h wide'])),
            locimg=img('ameya-location', 'Location map of Ameya by Tattva', '(max-width:960px) 100vw, 45vw'), loc_big=big('ameya-location'),
-           conn=''.join('<tr><th colspan="2">%s</th></tr>' % g + ''.join('<tr><td>%s</td><td>%s</td></tr>' % r for r in rows) for g, rows in conn),
+           conn=''.join('<h3 class="tg">%s</h3><table class="times">%s</table>' % (g, ''.join('<tr><td>%s</td><td>%s</td></tr>' % r for r in rows)) for g, rows in conn),
            specs=''.join('<details%s><summary>%s</summary><div class="body"><ul>%s</ul></div></details>' % (' open' if i == 0 else '', t, ''.join('<li>%s</li>' % x for x in xs)) for i, (t, xs) in enumerate(specs)),
-           chap=chapters('The Garden', [('overview', 'Overview'), ('masterplan', 'Master plan'), ('plans', 'Floor plans'), ('clubhouse', 'Clubhouse'), ('gallery', 'Gallery'), ('location', 'Location'), ('specs', 'Specifications')], 'Ameya by Tattva'),
-           recap=recap('Ameya in <span class="gold it">one breath.</span>', [('116', 'families, and one great park'), ('267', 'sq.yd. of your own land, or more'), ('₹2.09<small> Cr*</small>', 'is where prices start')]),
+           chap=chapters('The Garden', [('overview', 'Overview'), ('masterplan', 'Master plan'), ('plans', 'Floor plans'), ('clubhouse', 'Clubhouse'), ('gallery', 'Gallery'), ('location', 'Location'), ('specs', 'Specifications'), ('questions', 'Questions')], 'Ameya by Tattva'),
+           faq=seo.faq_section('ameya'), recap=recap('Ameya in <span class="gold it">one breath.</span>', [('116', 'families, and one great park'), ('267', 'sq.yd. of your own land, or more'), ('₹2.09<small> Cr*</small>', 'is where prices start')]),
            enq=enquiry('Visit Ameya with us', None, 'Ameya by Tattva', 'ameya-gate'), next=next_up('iconia'), abar=abar('Ameya by Tattva'))
      + footer())
 
@@ -424,7 +425,7 @@ def iconia_groups():
 
 
 def dist_table(rows):
-    return '<table class="times dist">' + ''.join('<tr><th colspan="2">%s</th></tr>' % g + ''.join('<tr><td>%s</td><td>%s <small>km</small></td></tr>' % r for r in rs) for g, rs in rows) + '</table>'
+    return ''.join('<h3 class="tg">%s</h3><table class="times dist">%s</table>' % (g, ''.join('<tr><td>%s</td><td>%s <small>km</small></td></tr>' % r for r in rs)) for g, rs in rows)
 
 
 def spec_acc(specs):
@@ -448,22 +449,23 @@ def trail(items):
     return '<div class="trail" data-gallery tabindex="0" role="region" aria-label="Photo gallery">%s</div>' % ''.join('<a href="%s" data-lb data-cap="%s">%s<span>%s</span></a>' % (big(n), c, img(n, c, '640px'), c) for n, c in items)
 
 
-iconia_ld = {'@context': 'https://schema.org', '@type': 'ApartmentComplex', '@id': SITE + '/smr-vinay-iconia.html#project', 'name': 'SMR Vinay Iconia',
+iconia_ld = {'@type': 'ApartmentComplex', '@id': SITE + '/smr-vinay-iconia.html#project', 'name': 'SMR Vinay Iconia',
              'description': '2, 3 and 4 BHK high-rise apartments across 11 towers on 22 acres in Kondapur, near Gachibowli, Hyderabad, by SMR Holdings.',
              'url': SITE + '/smr-vinay-iconia.html', 'image': [SITE + '/assets/og/og-iconia.jpg', SITE + '/' + big('iconia-night'), SITE + '/' + big('iconia-day')],
              'address': {'@type': 'PostalAddress', 'streetAddress': '146, Masjid Banda Main Road', 'addressLocality': 'Kondapur, Hyderabad', 'postalCode': '500084', 'addressRegion': 'Telangana', 'addressCountry': 'IN'},
              'geo': {'@type': 'GeoCoordinates', 'latitude': 17.46845, 'longitude': 78.33469},
              'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': n.replace('&amp;', '&'), 'value': True} for _, n in ic_amen]}
-page('smr-vinay-iconia.html', head('SMR Vinay Iconia, Kondapur | Floor Plans, Towers & Price | Sithara Properties',
-                                   'SMR Vinay Iconia, Kondapur: 11 towers on 22 acres. See 51 floor plans for 2, 3 and 4 BHK homes from 1,360 to 3,550 sq.ft., tower status, TG RERA numbers, amenities and distances.',
-                                   'smr-vinay-iconia.html', 'og-iconia.jpg', [iconia_ld, breadcrumb_ld([('projects.html', 'Projects'), ('smr-vinay-iconia.html', 'SMR Vinay Iconia')])], hero_preload('iconia-night', 'iconia-night-m'), 'The towers of SMR Vinay Iconia at night')
+page('smr-vinay-iconia.html', head('SMR Vinay Iconia, Kondapur: Price, Floor Plans & Towers',
+                                   '2, 3 and 4 BHK flats in Kondapur, 1,360 to 3,550 sq.ft. See 51 floor plans, which towers are ready, starting price, TG RERA numbers and distances.',
+                                   'smr-vinay-iconia.html', 'og-iconia.jpg', seo.project_ld('iconia', iconia_ld, [('Tower ' + t[0], t[4]) for t in TOWERS], [('iconia-night', 'The towers at night'), ('iconia-aerial', 'The towers by day')] + ic_photos) + [breadcrumb_ld([('projects.html', 'Projects'), ('smr-vinay-iconia.html', 'SMR Vinay Iconia')])], hero_preload('iconia-night', 'iconia-night-m'), 'The towers of SMR Vinay Iconia at night',
+                                  kind='RealEstateListing', extra={'mainEntity': {'@id': SITE + '/smr-vinay-iconia.html#project'}})
      + header('projects.html', project='SMR Vinay Iconia') + '''<main id="main">
 <section class="hero sub">
   <div class="bg">%(hero)s</div>
   <div class="wrap">
     %(crumbs)s
-    <h1 class="h1 lines"><span class="ln"><span>Rise into</span></span><span class="ln"><span class="gold it">the skyline.</span></span></h1>
-    <p class="lead fade-up d2">SMR Vinay Iconia, Kondapur. Premium 2, 3 and 4 BHK homes in eleven towers, beside Hyderabad's IT and business hub.</p>
+    <h1 class="h1 lines"><span class="h1n fade-up">SMR Vinay Iconia, Kondapur</span> <span class="ln"><span>Rise into</span></span><span class="ln"><span class="gold it">the skyline.</span></span></h1>
+    <p class="lead fade-up d2">Premium 2, 3 and 4 BHK homes in eleven towers, beside Hyderabad's IT and business hub.</p>
     <div class="btns fade-up d3"><a class="btn" href="#plans">Explore 51 floor plans <span class="arr">→</span></a><a class="btn ghost" href="#enquire">Book a private visit</a></div>
   </div>
 </section>
@@ -509,8 +511,9 @@ page('smr-vinay-iconia.html', head('SMR Vinay Iconia, Kondapur | Floor Plans, To
 
 <section class="sec light" id="plans">
   <div class="wrap">
-    <div class="head"><h2 class="h2" data-r>Find the plan <span class="it" style="color:var(--gold-d)">that fits your life.</span></h2><p class="lead" data-r data-d="1">Every plan the developer has published, sorted by size. Pick a home, open the plan, and ask us if it is available.</p></div>
+    <div class="head"><h2 class="h2" data-r>Find the plan <span class="it" style="color:var(--gold-d)">that fits your life.</span></h2><p class="lead" data-r data-d="1">All 51 published SMR Vinay Iconia floor plans, sorted by size. Pick a home, open the plan, and ask us if it is available.</p></div>
     %(xp)s
+    %(list)s
   </div>
 </section>
 
@@ -553,16 +556,17 @@ page('smr-vinay-iconia.html', head('SMR Vinay Iconia, Kondapur | Floor Plans, To
   </div>
 </section>
 
+%(faq)s
 %(recap)s
 %(enq)s
 %(next)s
 </main>
 %(abar)s
 ''' % dict(hero=hero_pic('iconia-night', 'iconia-night-m', 'Aerial view of the eleven Iconia towers lit up at night'), crumbs=crumbs([('projects.html', 'Projects'), (None, 'SMR Vinay Iconia')]),
-           chap=chapters('The Skyline', [('overview', 'Overview'), ('towers', 'Towers'), ('plans', 'Floor plans'), ('amenities', 'Amenities'), ('location', 'Location'), ('specs', 'Specifications')], 'SMR Vinay Iconia'),
+           chap=chapters('The Skyline', [('overview', 'Overview'), ('towers', 'Towers'), ('plans', 'Floor plans'), ('amenities', 'Amenities'), ('location', 'Location'), ('specs', 'Specifications'), ('questions', 'Questions')], 'SMR Vinay Iconia'),
            aerial=img('iconia-aerial', 'Aerial view of the Iconia towers in Kondapur by day', '(max-width:960px) 100vw, 45vw', attrs='style="object-position:44% 50%"'),
            dd=daydusk('iconia-day', 'iconia-dusk', 'Iconia towers, clubhouse and basketball court'), towers=''.join(tower_card(t) for t in TOWERS),
-           xp=explorer('ic', iconia_groups(), 'SMR Vinay Iconia', 'Bedrooms', 'Size in square feet'), trail=trail(ic_photos),
+           xp=explorer('ic', iconia_groups(), 'SMR Vinay Iconia', 'Bedrooms', 'Size in square feet'), list=seo.plan_list('iconia'), faq=seo.faq_section('iconia'), trail=trail(ic_photos),
            amen=''.join('<div>%s<span>%s</span></div>' % (icon(i), t) for i, t in ic_amen),
            dist=dist_table([('Work', [('Gachibowli', 5), ('HITEC City, Cyber Towers', 7), ('Microsoft campus', 7), ('Financial District', 9)]),
                             ('Life', [('Botanical Garden', 4), ('AMB Cinemas', 4), ('ISB', 6), ('HITEX', 8), ('Inorbit Mall', 8)]),
@@ -600,22 +604,23 @@ ves_specs = [
     ('Electrical &amp; data', ['100% DG power backup', 'Fire-retardant, low-smoke wiring', 'Legrand, Schneider, Panasonic or equivalent switches', 'Broadband, telephone and TV points in the living room and all bedrooms', 'Intercom throughout, Wi-Fi in the clubhouse']),
     ('Lift, water &amp; security', ['Provision for a hydraulic lift in every villa', 'Water treatment plant and rainwater recharge', 'Solar-powered security fence on the compound wall', 'Boom barriers with long-range readers', 'Monitored CCTV in common areas and clubhouse']),
 ]
-ves_ld = {'@context': 'https://schema.org', '@type': 'GatedResidenceCommunity', '@id': SITE + '/vessella-woods.html#project', 'name': 'Vessella Woods',
+ves_ld = {'@type': 'GatedResidenceCommunity', '@id': SITE + '/vessella-woods.html#project', 'name': 'Vessella Woods',
           'description': '82 ready-to-move luxury villas on 9.1 acres by Vessella Group in Kondapur, Hyderabad, with a clubhouse, swimming pool and sports courts. TG RERA P02400000018.',
           'url': SITE + '/vessella-woods.html', 'image': [SITE + '/assets/og/og-vessella.jpg', SITE + '/' + big('vessella-sunset'), SITE + '/' + big('vessella-gate')],
           'address': {'@type': 'PostalAddress', 'addressLocality': 'Kondapur, Hyderabad', 'addressRegion': 'Telangana', 'addressCountry': 'IN'},
-          'geo': {'@type': 'GeoCoordinates', 'latitude': 17.48515, 'longitude': 78.33912}, 'numberOfAccommodationUnits': 82,
+          'geo': {'@type': 'GeoCoordinates', 'latitude': 17.48515, 'longitude': 78.33912}, 
           'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': n.replace('&amp;', '&'), 'value': True} for _, n in ves_in + ves_out]}
-page('vessella-woods.html', head('Vessella Woods, Kondapur | 4 BHK Villas, Floor Plans & Photos | Sithara Properties',
-                                 'Vessella Woods, Kondapur: 82 finished villas on 9.1 acres. See 19 villa layouts on 228 to 340 sq.yd. plots, 3,243 to 4,467 sq.ft., with photos, master plan and TG RERA P02400000018.',
-                                 'vessella-woods.html', 'og-vessella.jpg', [ves_ld, breadcrumb_ld([('projects.html', 'Projects'), ('vessella-woods.html', 'Vessella Woods')])], hero_preload('vessella-sunset', 'vessella-sunset-m'), 'A Vessella Woods villa at sunset')
+page('vessella-woods.html', head('Vessella Woods, Kondapur: 4 BHK Villas & Floor Plans',
+                                 'Ready-to-move 4 BHK villas in Kondapur, Hyderabad. See 19 layouts from 3,243 to 4,467 sq.ft., photos, master plan, distances and TG RERA P02400000018.',
+                                 'vessella-woods.html', 'og-vessella.jpg', seo.project_ld('vessella', ves_ld, [('Vessella Woods', 'P02400000018')], [('vessella-sunset', 'East-facing villa at sunset'), ('vessella-gate', 'The entrance')] + ves_photos + ves_grid) + [breadcrumb_ld([('projects.html', 'Projects'), ('vessella-woods.html', 'Vessella Woods')])], hero_preload('vessella-sunset', 'vessella-sunset-m'), 'A Vessella Woods villa at sunset',
+                                  kind='RealEstateListing', extra={'mainEntity': {'@id': SITE + '/vessella-woods.html#project'}})
      + header('projects.html', project='Vessella Woods') + '''<main id="main">
 <section class="hero sub">
   <div class="bg">%(hero)s</div>
   <div class="wrap">
     %(crumbs)s
-    <h1 class="h1 lines"><span class="ln"><span>Come home to</span></span><span class="ln"><span class="gold it">the woods.</span></span></h1>
-    <p class="lead fade-up d2">Vessella Woods, Kondapur. Eighty-two finished 4 BHK villas in a gated community, minutes from Gachibowli and HITEC City.</p>
+    <h1 class="h1 lines"><span class="h1n fade-up">Vessella Woods, Kondapur</span> <span class="ln"><span>Come home to</span></span><span class="ln"><span class="gold it">the woods.</span></span></h1>
+    <p class="lead fade-up d2">Eighty-two finished 4 BHK villas in a gated community, minutes from Gachibowli and HITEC City.</p>
     <div class="btns fade-up d3"><a class="btn" href="#plans">Pick your villa <span class="arr">→</span></a><a class="btn ghost" href="#enquire">Book a private visit</a></div>
   </div>
 </section>
@@ -660,8 +665,9 @@ page('vessella-woods.html', head('Vessella Woods, Kondapur | 4 BHK Villas, Floor
 
 <section class="sec light" id="plans">
   <div class="wrap">
-    <div class="head"><h2 class="h2" data-r>Nineteen layouts. <span class="it" style="color:var(--gold-d)">Which is yours?</span></h2><p class="lead" data-r data-d="1">Start with the direction you want to face, then the plot. The plans and areas are the developer's own.</p></div>
+    <div class="head"><h2 class="h2" data-r>Nineteen layouts. <span class="it" style="color:var(--gold-d)">Which is yours?</span></h2><p class="lead" data-r data-d="1">Every Vessella Woods floor plan, from 3,243 to 4,467 sq.ft. Start with the direction you want to face, then the plot. The plans and areas are the developer's own.</p></div>
     %(xp)s
+    %(list)s
     <p class="note" style="margin-top:16px">Not every layout is available at any one time. Ask us which plots are on offer today.</p>
   </div>
 </section>
@@ -702,16 +708,17 @@ page('vessella-woods.html', head('Vessella Woods, Kondapur | 4 BHK Villas, Floor
   </div>
 </section>
 
+%(faq)s
 %(recap)s
 %(enq)s
 %(next)s
 </main>
 %(abar)s
 ''' % dict(hero=hero_pic('vessella-sunset', 'vessella-sunset-m', 'An east-facing Vessella Woods villa at sunset, developer\'s render'), crumbs=crumbs([('projects.html', 'Projects'), (None, 'Vessella Woods')]),
-           chap=chapters('The Woods', [('overview', 'Overview'), ('masterplan', 'Master plan'), ('plans', 'Floor plans'), ('clubhouse', 'Clubhouse'), ('gallery', 'Gallery'), ('location', 'Location'), ('specs', 'Specifications')], 'Vessella Woods'),
+           chap=chapters('The Woods', [('overview', 'Overview'), ('masterplan', 'Master plan'), ('plans', 'Floor plans'), ('clubhouse', 'Clubhouse'), ('gallery', 'Gallery'), ('location', 'Location'), ('specs', 'Specifications'), ('questions', 'Questions')], 'Vessella Woods'),
            villa=img('vessella-avenue', 'Tree-lined avenue of villas at Vessella Woods at dusk', '(max-width:960px) 100vw, 45vw', attrs='style="object-position:50% 100%"'), gate=img('vessella-gate', 'The entrance gateway of Vessella Woods', '100vw'),
            mp=img('vessella-masterplan', 'Vessella Woods master plan', '(max-width:1240px) 100vw, 1240px'), mp_big=big('vessella-masterplan'),
-           xp=explorer('vw', woods_groups(), 'Vessella Woods', 'Facing', 'Plot size in square yards'), trail=trail(ves_photos),
+           xp=explorer('vw', woods_groups(), 'Vessella Woods', 'Facing', 'Plot size in square yards'), list=seo.plan_list('vessella'), faq=seo.faq_section('vessella'), trail=trail(ves_photos),
            amen=''.join('<div>%s<span>%s</span></div>' % (icon(i), t) for i, t in ves_in + ves_out),
            mosaic=''.join('<a href="%s" data-lb data-cap="%s" class="%s">%s</a>' % (big(n), c, cls, img(n, c, '(max-width:760px) 50vw, 50vw')) for (n, c), cls in zip(ves_grid, ['m-a wide', 'm-b', 'm-c', 'm-d', 'm-e', 'm-c', 'm-d', 'm-e'])),
            map=img('vessella-map', 'Location map of Vessella Woods', '(max-width:960px) 100vw, 45vw'), map_big=big('vessella-map'),
@@ -726,7 +733,7 @@ page('vessella-woods.html', head('Vessella Woods, Kondapur | 4 BHK Villas, Floor
 # =====================================================================
 # Orange County (sold out)
 # =====================================================================
-page('orange-county-miyapur.html', head('Orange County, Miyapur | Sold Out | Home Sizes & Resale | Sithara Properties',
+page('orange-county-miyapur.html', head('Orange County, Miyapur: Flat Sizes, Resale & Area Guide',
                                         'Orange County, Miyapur is sold out. See the 2 and 3 BHK home sizes, what is nearby, how to sell or find a resale here, and the closest homes available now.',
                                         'orange-county-miyapur.html', 'og-home.jpg', [breadcrumb_ld([('projects.html', 'Projects'), ('orange-county-miyapur.html', 'Orange County')])])
      + header('projects.html') + '''<main id="main">
@@ -735,8 +742,8 @@ page('orange-county-miyapur.html', head('Orange County, Miyapur | Sold Out | Hom
   <div class="wrap">
     %(crumbs)s
     <span class="badge" style="position:static;display:inline-block">Sold out</span>
-    <h1 class="h1 lines"><span class="ln"><span>Every door</span></span><span class="ln"><span class="gold it">has a family.</span></span></h1>
-    <p class="lead fade-up d2">Orange County, Miyapur. All of its 2 and 3 BHK homes have found their owners. Thank you to the families who trusted us.</p>
+    <h1 class="h1 lines"><span class="h1n fade-up">Orange County, Miyapur</span> <span class="ln"><span>Every door</span></span><span class="ln"><span class="gold it">has a family.</span></span></h1>
+    <p class="lead fade-up d2">All of its 2 and 3 BHK homes have found their owners. Thank you to the families who trusted us.</p>
     <div class="btns fade-up d3"><a class="btn" href="#now">See what is available now <span class="arr">→</span></a><a class="btn ghost" href="%(wa_re)s" target="_blank" rel="noopener">Ask about a resale</a></div>
   </div>
 </section>
@@ -792,13 +799,13 @@ page('orange-county-miyapur.html', head('Orange County, Miyapur | Sold Out | Hom
 # =====================================================================
 # About
 # =====================================================================
-razak_ld = {'@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/about.html#razak', 'name': 'Razak Shaik', 'jobTitle': 'Founder & Principal Advisor',
+razak_ld = {'@type': 'Person', '@id': SITE + '/about.html#razak', 'name': 'Razak Shaik', 'jobTitle': 'Founder & Principal Advisor',
             'worksFor': {'@id': SITE + '/#org'}, 'description': 'Founder of Sithara Properties, Hyderabad. Master\'s degree in Dallas, Texas; former Salesforce professional; years of experience in marketing and Indian real estate.',
             'knowsAbout': ['Hyderabad real estate', 'Luxury villas', 'Residential property investment', 'Marketing'], 'knowsLanguage': ['en', 'hi', 'te'],
             'homeLocation': {'@type': 'City', 'name': 'Hyderabad'}}
-page('about.html', head('About Razak Shaik & Sithara Properties | Hyderabad Real Estate Advisor',
-                        'Meet Razak Shaik, founder of Sithara Properties. US-educated in Dallas and formerly with Salesforce, Razak brings global discipline and local insight to buying premium homes in Hyderabad.',
-                        'about.html', 'og-about.jpg', [razak_ld, breadcrumb_ld([('about.html', 'About')])], None, 'Razak Shaik, founder of Sithara Properties')
+page('about.html', head('Razak Shaik, Real Estate Advisor in Hyderabad | Sithara',
+                        'Meet Razak Shaik, founder of Sithara Properties. US-educated, formerly with Salesforce, and your one advisor for buying a premium home in Hyderabad.',
+                        'about.html', 'og-about.jpg', [razak_ld, breadcrumb_ld([('about.html', 'About')])], None, 'Razak Shaik, founder of Sithara Properties', kind=['AboutPage', 'ProfilePage'], extra={'mainEntity': {'@id': SITE + '/about.html#razak'}})
      + header('about.html') + '''<main id="main">
 <section class="hero short">
   <div class="wrap">
@@ -877,9 +884,9 @@ page('about.html', head('About Razak Shaik & Sithara Properties | Hyderabad Real
 # =====================================================================
 all_g = gallery_items + [('ameya-masterplan', 'Master plan')]
 classes = ['m-a wide', 'm-b', 'm-c', 'm-d', 'm-e', 'm-f wide', 'm-g', 'm-c', 'm-d', 'm-e', 'm-f', 'm-g', 'm-h wide']
-page('gallery.html', head('Gallery | Ameya, Iconia & Vessella Woods | Sithara Properties',
+page('gallery.html', head('Photos: Ameya, Iconia & Vessella Woods | Sithara Properties',
                           'See Ameya by Tattva, SMR Vinay Iconia and Vessella Woods in pictures: villas, towers, clubhouses, pools, gardens and gateways across west Hyderabad.',
-                          'gallery.html', 'og-ameya.jpg', [breadcrumb_ld([('gallery.html', 'Gallery')])])
+                          'gallery.html', 'og-ameya.jpg', [breadcrumb_ld([('gallery.html', 'Gallery')])], kind='CollectionPage')
      + header('gallery.html') + '''<main id="main">
 <section class="hero short">
   <div class="wrap">
@@ -911,9 +918,9 @@ page('gallery.html', head('Gallery | Ameya, Iconia & Vessella Woods | Sithara Pr
 # =====================================================================
 # Contact
 # =====================================================================
-page('contact.html', head('Contact Sithara Properties | Book a Site Visit in Hyderabad',
+page('contact.html', head('Book a Site Visit in Hyderabad | Sithara Properties',
                           'Call or WhatsApp Sithara Properties on +91 77024 00616 to book a private site visit in Hyderabad. We speak English, Hindi and Telugu.',
-                          'contact.html', 'og-home.jpg', [breadcrumb_ld([('contact.html', 'Contact')])])
+                          'contact.html', 'og-home.jpg', [breadcrumb_ld([('contact.html', 'Contact')])], kind='ContactPage', extra={'mainEntity': {'@id': SITE + '/#org'}})
      + header('contact.html') + '''<main id="main">
 <section class="hero short">
   <div class="wrap">
@@ -967,32 +974,18 @@ page('404.html', head('Page not found | Sithara Properties', 'The page you were 
 
 def redirect(path, to, title):
     return '''<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><title>%s | Sithara Properties</title>
-<link rel="canonical" href="%s/%s"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=%s">
+<link rel="canonical" href="%s/"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=%s">
 <script>location.replace('%s'+location.hash)</script></head><body style="background:#0b0a08;color:#ece6da;font-family:sans-serif">
 <p>This page has moved to <a style="color:#c9a45c" href="%s">%s</a>.</p></body></html>
-''' % (title, SITE, to, to, to, to, title)
+''' % (title, SITE, to, to, to, title)
 
 
-page('location.html', redirect('location.html', 'index.html#locations', 'Locations'))
+page('location.html', redirect('location.html', './#locations', 'Locations'))
 
 # =====================================================================
-# Write everything + sitemap
+# Write the pages, their Markdown copies, llms.txt, sitemap and robots.txt
 # =====================================================================
-for path, html in pages.items():
-    with open(os.path.join(OUT, path), 'w', encoding='utf-8') as f:
-        f.write(html)
-
-sm = [('', '1.0'), ('projects.html', '0.9'), ('ameya-by-tattva.html', '0.9'), ('smr-vinay-iconia.html', '0.9'), ('vessella-woods.html', '0.9'),
-      ('about.html', '0.8'), ('gallery.html', '0.6'), ('contact.html', '0.7'), ('orange-county-miyapur.html', '0.4'), ('privacy-terms.html', '0.2')]
-import datetime
-today = datetime.date.today().isoformat()
-with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
-    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for p, pr in sm:
-        f.write('  <url><loc>%s/%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (SITE, p, today, pr))
-    f.write('</urlset>\n')
-with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
-    f.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
+seo.write(pages, TOWERS)
 with open(os.path.join(OUT, 'site.webmanifest'), 'w') as f:
     json.dump({'name': 'Sithara Properties', 'short_name': 'Sithara', 'start_url': '/', 'display': 'standalone', 'background_color': '#0b0a08', 'theme_color': '#0b0a08',
                'icons': [{'src': 'assets/img/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'assets/img/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, f)

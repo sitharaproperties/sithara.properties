@@ -1,3 +1,5 @@
+# Everyone is welcome here, including search engines and AI assistants.
+# A short guide for language models: https://sithara.properties/llms.txt
 User-agent: *
 Allow: /
 

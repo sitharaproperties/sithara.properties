@@ -164,7 +164,7 @@
   /* Home hero: three worlds */
   each('[data-worlds]', function (hero) {
     var layers = hero.querySelectorAll('.wl'), words = hero.querySelectorAll('.ww'), doors = Array.prototype.slice.call(hero.querySelectorAll('.door'));
-    var go = hero.querySelector('.wgo'), gn = hero.querySelector('.wgn'), seam = hero.querySelector('.seam'), cur = 0, timer = 0, stopped = reduce, visible = true, ready = false;
+    var go = hero.querySelector('.wgo'), gn = hero.querySelector('.wgn'), seam = hero.querySelector('.seam'), cur = 0, timer = 0, stopped = reduce, visible = true, ready = false, held = !!d.querySelector('.veil');
     function hydrate() {
       if (ready) return; ready = true;
       each('[data-srcset]', function (n) { n.srcset = n.getAttribute('data-srcset'); n.removeAttribute('data-srcset'); }, hero);
@@ -188,9 +188,14 @@
     }
     function play() {
       clearTimeout(timer);
-      hero.classList.toggle('playing', !stopped);
-      if (stopped || !visible || d.hidden) return;
-      timer = setTimeout(function () { set((cur + 1) % layers.length); play(); }, 7000);
+      hero.classList.toggle('playing', !stopped && !held);
+      if (stopped || held || !visible || d.hidden) return;
+      timer = setTimeout(function next() {
+        var i = (cur + 1) % layers.length, im = layers[i].querySelector('img');
+        hydrate();
+        if (im && !(im.complete && im.naturalWidth)) { timer = setTimeout(next, 300); return; }
+        set(i); play();
+      }, 4000);
     }
     function stop() { stopped = true; clearTimeout(timer); hero.classList.remove('playing'); }
     doors.forEach(function (b, i) { b.addEventListener('click', function () { stop(); set(i); }); });
@@ -204,7 +209,7 @@
     if ('IntersectionObserver' in w) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(); }, { threshold: .3 }).observe(hero);
     d.addEventListener('visibilitychange', play);
     if (d.readyState === 'complete') hydrate(); else w.addEventListener('load', function () { setTimeout(hydrate, 300); });
-    play();
+    if (held) setTimeout(function () { held = false; play(); }, 1100); else play();
     var last = store.get('sp-last'), pill = hero.querySelector('.resume');
     if (last && last.name && /^[\w-]+\.html$/.test(last.file || '')) { pill.href = last.file; pill.querySelector('b').textContent = 'Continue with ' + last.name; pill.hidden = false; }
   });
@@ -272,14 +277,48 @@
 
   /* Commute map */
   each('[data-commute]', function (c) {
-    var D = json(d.getElementById('com-data')), chips = Array.prototype.slice.call(c.querySelectorAll('.chips button'));
-    function set(k) {
-      each('.rt,.dst', function (r) { r.classList.toggle('on', r.getAttribute('data-d') === k); }, c);
-      var max = Math.max(D[k].ameya, D[k].iconia, D[k].vessella);
-      each('.crow li', function (li) { var v = D[k][li.getAttribute('data-o')]; li.querySelector('span b').textContent = v; li.style.setProperty('--w', (v / max * 100) + '%'); }, c);
+    var J = json(d.getElementById('com-data')), D = J.km, F = J.frames, chips = Array.prototype.slice.call(c.querySelectorAll('.chips button'));
+    var svg = c.querySelector('.cmap svg'), geo = svg.querySelector('.geo'), zoom = c.querySelector('.czoom'), at = F.west, raf = 0, wait = 0, dest = 'hitec', whole = false;
+    var pts = Array.prototype.map.call(svg.querySelectorAll('[data-x]'), function (n) { return [n, +n.getAttribute('data-x'), +n.getAttribute('data-y')]; });
+    function put(f) {
+      at = f;
+      svg.style.setProperty('--z', f[0]);
+      geo.setAttribute('transform', 'translate(' + f[1] + ' ' + f[2] + ') scale(' + f[0] + ')');
+      pts.forEach(function (p) { p[0].setAttribute('transform', 'translate(' + (p[1] * f[0] + f[1]).toFixed(1) + ' ' + (p[2] * f[0] + f[2]).toFixed(1) + ')'); });
     }
+    /* Glide between frames around the one point that stays still, as a camera would */
+    function fly(name, ms) {
+      var a = at, b = F[name], t0 = 0, k = a[0] - b[0];
+      cancelAnimationFrame(raf); svg.setAttribute('data-at', name);
+      if (reduce || Math.abs(k) < 1e-4) { svg.classList.remove('mv'); put(b); return; }
+      var px = (b[1] - a[1]) / k, py = (b[2] - a[2]) / k;
+      svg.classList.add('mv');
+      raf = requestAnimationFrame(function step(t) {
+        t0 = t0 || t;
+        var q = Math.min((t - t0) / ms, 1), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2, z = a[0] * Math.pow(b[0] / a[0], e);
+        if (q < 1) { put([z, a[1] + px * (a[0] - z), a[2] + py * (a[0] - z)]); raf = requestAnimationFrame(step); } else { put(b); svg.classList.remove('mv'); }
+      });
+    }
+    function home() { return dest === 'air' ? 'air' : 'west'; }
+    function light() {
+      each('.rt,.dst', function (r) { r.classList.toggle('on', r.getAttribute('data-d') === dest); }, c);
+      var v = D[dest], max = Math.max(v.ameya, v.iconia, v.vessella);
+      each('.crow li', function (li) { var n = v[li.getAttribute('data-o')]; li.querySelector('span b').textContent = n; li.style.setProperty('--w', (n / max * 100) + '%'); }, c);
+      each('[data-km]', function (t) { t.textContent = v[t.getAttribute('data-km')] + ' km'; }, c);
+    }
+    function set(k) { clearTimeout(wait); svg.classList.remove('intro'); dest = k; whole = false; zoom.setAttribute('aria-pressed', 'false'); light(); fly(home(), 1500); }
     chips.forEach(function (b) { b.addEventListener('click', function () { press(chips, b); set(b.getAttribute('data-d')); }); });
-    if ('IntersectionObserver' in w) { var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); set('hitec'); } }, { threshold: .25 }); o.observe(c.querySelector('.cmap')); } else set('hitec');
+    zoom.addEventListener('click', function () { clearTimeout(wait); svg.classList.remove('intro'); whole = !whole; zoom.setAttribute('aria-pressed', String(whole)); light(); fly(whole ? 'city' : home(), 1500); });
+    if (reduce || !('IntersectionObserver' in w)) { light(); return; }
+    /* First sight: the ring road draws the city, then the map settles on the west */
+    each('.rt,.dst', function (r) { r.classList.remove('on'); }, c);
+    svg.setAttribute('data-at', 'city'); put(F.city);
+    var o = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return; o.disconnect();
+      if (svg.getAttribute('data-at') !== 'city' || whole) return;
+      svg.classList.add('intro');
+      wait = setTimeout(function () { svg.classList.remove('intro'); fly('west', 2200); wait = setTimeout(light, 1500); }, 2300);
+    }, { threshold: .3 }); o.observe(c.querySelector('.cmap'));
   });
 
   /* Floor-plan explorer */
