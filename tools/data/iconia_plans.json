@@ -1,0 +1,512 @@
+[
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3225,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3225-west.webp",
+"w": 878,
+"h": 939
+},
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3285,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3285-west.webp",
+"w": 880,
+"h": 939
+},
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3290,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3290-west.webp",
+"w": 884,
+"h": 940
+},
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3320,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3320-east.webp",
+"w": 862,
+"h": 926
+},
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3335,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3335-east.webp",
+"w": 858,
+"h": 926
+},
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3405,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3405-east.webp",
+"w": 872,
+"h": 948
+},
+{
+"tower": "Everest",
+"bhk": "4",
+"area": 3550,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/everest-4bhk-3550-east.webp",
+"w": 913,
+"h": 931
+},
+{
+"tower": "Hamilton",
+"bhk": "2",
+"area": 1435,
+"facing": "West",
+"type": "Standard",
+"src": "assets/plans/iconia/hamilton-2bhk-1435.webp",
+"w": 1022,
+"h": 895
+},
+{
+"tower": "Hamilton",
+"bhk": "3",
+"area": 1850,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/hamilton-3bhk-1850.webp",
+"w": 1007,
+"h": 983
+},
+{
+"tower": "Hamilton",
+"bhk": "3",
+"area": 1955,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/hamilton-3bhk-1955.webp",
+"w": 1022,
+"h": 891
+},
+{
+"tower": "Hamilton",
+"bhk": "3",
+"area": 2180,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/hamilton-3bhk-2180.webp",
+"w": 1007,
+"h": 1002
+},
+{
+"tower": "Hamilton",
+"bhk": "3",
+"area": 2375,
+"facing": "East",
+"type": "Premium + staff room",
+"src": "assets/plans/iconia/hamilton-3bhk-2375.webp",
+"w": 1100,
+"h": 979
+},
+{
+"tower": "Hamilton",
+"bhk": "3",
+"area": 2435,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/hamilton-3bhk-2435.webp",
+"w": 1022,
+"h": 972
+},
+{
+"tower": "Logan",
+"bhk": "2",
+"area": 1360,
+"facing": "East",
+"type": "Standard",
+"src": "assets/plans/iconia/logan-2bhk-1360.webp",
+"w": 1006,
+"h": 915
+},
+{
+"tower": "Logan",
+"bhk": "2",
+"area": 1460,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-2bhk-1460.webp",
+"w": 986,
+"h": 915
+},
+{
+"tower": "Logan",
+"bhk": "2",
+"area": 1495,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-2bhk-1495-prem.webp",
+"w": 1019,
+"h": 916
+},
+{
+"tower": "Logan",
+"bhk": "2",
+"area": 1495,
+"facing": "West",
+"type": "Standard",
+"src": "assets/plans/iconia/logan-2bhk-1495-stand.webp",
+"w": 1019,
+"h": 917
+},
+{
+"tower": "Logan",
+"bhk": "2",
+"area": 1535,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-2bhk-1535.webp",
+"w": 1018,
+"h": 912
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 1650,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-1650.webp",
+"w": 985,
+"h": 884
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 1805,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-1805.webp",
+"w": 1021,
+"h": 883
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 1825,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-1825.webp",
+"w": 1021,
+"h": 875
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 1860,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-1860.webp",
+"w": 1023,
+"h": 933
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 1920,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-1920.webp",
+"w": 985,
+"h": 927
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 1945,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-1945.webp",
+"w": 984,
+"h": 893
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 2000,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-2000-east.webp",
+"w": 1008,
+"h": 904
+},
+{
+"tower": "Logan",
+"bhk": "3",
+"area": 2125,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/logan-3bhk-2125.webp",
+"w": 1018,
+"h": 875
+},
+{
+"tower": "Shivalik",
+"bhk": "2",
+"area": 1470,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-2bhk-1470-prem.webp",
+"w": 1012,
+"h": 941
+},
+{
+"tower": "Shivalik",
+"bhk": "2",
+"area": 1505,
+"facing": "West",
+"type": "Standard",
+"src": "assets/plans/iconia/shivalik-2bhk-1505-stand.webp",
+"w": 1020,
+"h": 929
+},
+{
+"tower": "Shivalik",
+"bhk": "2",
+"area": 1580,
+"facing": "West",
+"type": "Standard",
+"src": "assets/plans/iconia/shivalik-2bhk-1580-stand.webp",
+"w": 1220,
+"h": 828
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 1930,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-3bhk-1930-prem.webp",
+"w": 1015,
+"h": 883
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 1990,
+"facing": "West",
+"type": "Standard",
+"src": "assets/plans/iconia/shivalik-3bhk-1990-stand.webp",
+"w": 1204,
+"h": 820
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 2030,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-3bhk-2030-prem.webp",
+"w": 1303,
+"h": 819
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 2125,
+"facing": "North",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-3bhk-2125-prem.webp",
+"w": 1045,
+"h": 891
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 2125,
+"facing": "North",
+"type": "Standard",
+"src": "assets/plans/iconia/shivalik-3bhk-2125-stand.webp",
+"w": 1054,
+"h": 899
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 2180,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-3bhk-2180-prem.webp",
+"w": 1023,
+"h": 903
+},
+{
+"tower": "Shivalik",
+"bhk": "3",
+"area": 2210,
+"facing": "North",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-3bhk-2210-premium.webp",
+"w": 1047,
+"h": 881
+},
+{
+"tower": "Shivalik",
+"bhk": "4",
+"area": 2465,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-4bhk-2465-prem.webp",
+"w": 1019,
+"h": 937
+},
+{
+"tower": "Shivalik",
+"bhk": "4",
+"area": 2615,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-4bhk-2615-prem.webp",
+"w": 1023,
+"h": 874
+},
+{
+"tower": "Shivalik",
+"bhk": "4",
+"area": 2625,
+"facing": "North",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-4bhk-2625-prem.webp",
+"w": 1052,
+"h": 907
+},
+{
+"tower": "Shivalik",
+"bhk": "4",
+"area": 2635,
+"facing": "West",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-4bhk-2635-prem.webp",
+"w": 1022,
+"h": 854
+},
+{
+"tower": "Shivalik",
+"bhk": "4",
+"area": 2935,
+"facing": "East",
+"type": "Premium",
+"src": "assets/plans/iconia/shivalik-4bhk-2935-prem.webp",
+"w": 1142,
+"h": 781
+},
+{
+"tower": "Stanley",
+"bhk": "2.5",
+"area": 1610,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/stanley-2_5bhk-1610-east.webp",
+"w": 1328,
+"h": 880
+},
+{
+"tower": "Stanley",
+"bhk": "2",
+"area": 1400,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/stanley-2bhk-1400-east.webp",
+"w": 1269,
+"h": 876
+},
+{
+"tower": "Stanley",
+"bhk": "2",
+"area": 1450,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/stanley-2bhk-1450-west.webp",
+"w": 1325,
+"h": 877
+},
+{
+"tower": "Stanley",
+"bhk": "2",
+"area": 1455,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/stanley-2bhk-1455-west.webp",
+"w": 1339,
+"h": 879
+},
+{
+"tower": "Stanley",
+"bhk": "3",
+"area": 1775,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/stanley-3bhk-1775-west.webp",
+"w": 1392,
+"h": 840
+},
+{
+"tower": "Stanley",
+"bhk": "3",
+"area": 2140,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/stanley-3bhk-2140-east.webp",
+"w": 866,
+"h": 919
+},
+{
+"tower": "Stanley",
+"bhk": "3",
+"area": 2235,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/stanley-3bhk-2235-west.webp",
+"w": 820,
+"h": 914
+},
+{
+"tower": "Stanley",
+"bhk": "3",
+"area": 2290,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/stanley-3bhk-2290-west.webp",
+"w": 952,
+"h": 938
+},
+{
+"tower": "Stanley",
+"bhk": "3",
+"area": 2440,
+"facing": "East",
+"type": "",
+"src": "assets/plans/iconia/stanley-3bhk-2440-east.webp",
+"w": 738,
+"h": 902
+},
+{
+"tower": "Stanley",
+"bhk": "3",
+"area": 2530,
+"facing": "West",
+"type": "",
+"src": "assets/plans/iconia/stanley-3bhk-2530-west.webp",
+"w": 976,
+"h": 912
+}
+]

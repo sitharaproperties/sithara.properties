@@ -1,5 +1,5 @@
 """Shared layout pieces for the Sithara Properties site generator (see tools/build.py)."""
-import json, os, struct, random
+import json, os, struct
 
 SITE = 'https://sithara.properties'
 PHONE = '917702400616'
@@ -102,7 +102,7 @@ def icon(k):
 
 
 # ---------- Head / header / footer ----------
-NAV = [('index.html', 'Home'), ('projects.html', 'Projects'), ('ameya-by-tattva.html', 'Ameya'), ('about.html', 'About Razak'), ('gallery.html', 'Gallery'), ('contact.html', 'Contact')]
+NAV = [('index.html', 'Home'), ('projects.html', 'Projects'), ('index.html#find', 'Find your home'), ('about.html', 'About Razak'), ('gallery.html', 'Gallery'), ('contact.html', 'Contact')]
 
 ORG = {
     '@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': SITE + '/#org',
@@ -166,13 +166,22 @@ def head(title, desc, path, og='og-home.jpg', ld=None, preload=None, og_alt='Sit
 ''' % dict(title=title, desc=desc, url=url, og=og, site=SITE, pre=pre, ld=ldjson, ver=VERSION, og_alt=og_alt)
 
 
-VERSION = '1'
+VERSION = '2'
 
 
-def header(cur, solid=False):
-    links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
+def _mega():
+    t = ''.join('<a href="%s"><span class="mi">%s</span><span class="mt"><b>The %s</b><span>%s</span></span></a>' % (f, img(i, '', '300px'), wd, n) for f, i, wd, n in [
+        ('ameya-by-tattva.html', 'ameya-street', 'Garden', 'Ameya by Tattva, Patancheru'), ('smr-vinay-iconia.html', 'iconia-night', 'Skyline', 'SMR Vinay Iconia, Kondapur'), ('vessella-woods.html', 'vessella-sunset', 'Woods', 'Vessella Woods, Kondapur')])
+    return '<div class="mp"><div class="in">%s<a class="all" href="projects.html">Compare all projects →</a></div></div>' % t
+
+
+GUIDE = '<div class="guide" aria-hidden="true"><i></i><svg class="star" viewBox="0 0 24 24"><path d="M12 0c.9 7.2 4.8 11.1 12 12-7.2.9-11.1 4.8-12 12-.9-7.2-4.8-11.1-12-12C7.2 11.1 11.1 7.2 12 0z"/></svg></div>'
+
+
+def header(cur, solid=False, project=None):
+    links = ''.join('<div class="mega"><a href="%s"%s>%s</a>%s</div>' % (h, ' aria-current="page"' if h == cur else '', t, _mega()) if h == 'projects.html' else '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
     mlinks = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="cur"' if h == cur else '', t) for h, t in NAV)
-    return '''<body>
+    return '''<body%s>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr%s">
   <div class="wrap">
@@ -183,12 +192,12 @@ def header(cur, solid=False):
     <nav class="nav" aria-label="Main">%s</nav>
     <a class="btn" href="%s" target="_blank" rel="noopener">Book a visit</a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
-  </div>
+  </div>%s
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile">%s
   <div class="mfoot"><a href="tel:+%s" style="font:500 15px var(--sans);opacity:1;transform:none">%s</a><span>Hyderabad · English · हिन्दी · తెలుగు</span></div>
 </nav>
-''' % (' solid' if solid else '', links, wa('Hello Sithara Properties, I would like to book a private site visit.'), mlinks, PHONE, PHONE_DISPLAY)
+''' % (' class="has-abar has-chap" data-project="%s"' % project if project else ' class="has-abar"' if cur == 'index.html' else '', ' solid' if solid else '', links, wa('Hello Sithara Properties, I would like to book a private site visit.'), GUIDE, mlinks, PHONE, PHONE_DISPLAY)
 
 
 def footer():
@@ -214,7 +223,7 @@ def footer():
     </div>
     <div class="bot">
       <span>© <span data-year>2026</span> Sithara Properties. All rights reserved.</span>
-      <span>We only represent RERA-registered projects. Images are artistic impressions. <a href="privacy-terms.html">Privacy &amp; Terms</a></span>
+      <span>Images are artistic impressions unless marked as photographs. <a href="privacy-terms.html">Privacy &amp; Terms</a></span>
     </div>
   </div>
 </footer>
@@ -280,57 +289,6 @@ def breadcrumb_ld(items):
 
 
 # ---------- Line-art graphics ----------
-def skyline_svg():
-    """Gold line-art skyline for SMR Vinay Iconia (illustrative)."""
-    rnd = random.Random(7)
-    towers = [(20, 330, 70), (100, 250, 80), (192, 190, 74), (276, 120, 96), (384, 170, 84), (480, 90, 104), (596, 150, 86), (694, 230, 80), (786, 300, 70)]
-    g, wins = [], []
-    for x, top, wd in towers:
-        g.append('<rect x="%d" y="%d" width="%d" height="%d"/>' % (x, top, wd, 460 - top))
-        g.append('<line x1="%d" y1="%d" x2="%d" y2="%d"/>' % (x + 8, top, x + 8, 460))
-        cols = max(3, wd // 18)
-        for r in range(top + 18, 450, 22):
-            for c in range(cols):
-                if rnd.random() < .16:
-                    cx = x + 14 + c * ((wd - 22) / cols)
-                    tw = ' twinkle' if rnd.random() < .25 else ''
-                    wins.append('<rect class="win%s" x="%.0f" y="%d" width="10" height="7" style="transition-delay:%.2fs;animation-delay:%.1fs"/>' % (tw, cx, r, 1.2 + rnd.random() * 1.6, rnd.random() * 4))
-    return '''<svg viewBox="0 0 880 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d9a0"/><stop offset="1" stop-color="#9c7533"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0b0a08" stop-opacity="0"/><stop offset="1" stop-color="#0b0a08" stop-opacity=".9"/></linearGradient></defs>
-<g class="draw" fill="none" stroke="url(#gl)" stroke-width="1.3">%s<line x1="0" y1="460" x2="880" y2="460"/></g>
-<g fill="#e3c27e">%s</g>
-<rect width="880" height="500" fill="url(#fade)"/>
-</svg>''' % (''.join(g), ''.join(wins))
-
-
-def villa_svg():
-    """Gold line-art villa with palms for Vessella Woods (illustrative)."""
-    palm = lambda x, h, s: (
-        '<path d="M{x} 440 C{a} {b} {c} {d} {e} {f}"/>'.format(x=x, a=x - 6 * s, b=440 - h * .45, c=x + 4 * s, d=440 - h * .8, e=x + 2 * s, f=440 - h) +
-        ''.join('<path d="M{px} {py} q{qx} {qy} {ex} {ey}"/>'.format(px=x + 2 * s, py=440 - h, qx=dx * .5, qy=-18, ex=dx, ey=dy) for dx, dy in [(-58, 22), (-44, 40), (-20, 52), (52, 24), (40, 44), (18, 54), (-30, -6), (30, -8)]))
-    return '''<svg viewBox="0 0 880 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d9a0"/><stop offset="1" stop-color="#a77d38"/></linearGradient>
-<linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c887" stop-opacity=".85"/><stop offset="1" stop-color="#8d6a2e" stop-opacity=".55"/></linearGradient></defs>
-<g class="draw" fill="none" stroke="url(#gv)" stroke-width="1.4" stroke-linecap="round">
-<line x1="40" y1="440" x2="840" y2="440"/>
-<rect x="300" y="128" width="190" height="72"/><line x1="286" y1="128" x2="504" y2="128"/>
-<rect x="250" y="200" width="300" height="100"/><line x1="232" y1="200" x2="566" y2="200"/>
-<rect x="520" y="226" width="120" height="74"/><line x1="508" y1="226" x2="652" y2="226"/>
-<rect x="262" y="300" width="360" height="140"/><line x1="246" y1="300" x2="636" y2="300"/>
-<rect x="450" y="335" width="34" height="105"/>
-<path d="M270 300v140M278 300v140M286 300v140"/>
-%s%s%s
-</g>
-<g fill="url(#wf)">
-<rect class="win" x="318" y="142" width="48" height="46" style="transition-delay:1.6s"/><rect class="win" x="372" y="142" width="48" height="46" style="transition-delay:1.7s"/><rect class="win" x="426" y="142" width="48" height="46" style="transition-delay:1.8s"/>
-<rect class="win" x="270" y="218" width="54" height="66" style="transition-delay:1.9s"/><rect class="win" x="330" y="218" width="54" height="66" style="transition-delay:2s"/><rect class="win" x="408" y="218" width="54" height="66" style="transition-delay:2.1s"/><rect class="win" x="468" y="218" width="54" height="66" style="transition-delay:2.2s"/>
-<rect class="win" x="538" y="240" width="44" height="48" style="transition-delay:2.3s"/><rect class="win" x="588" y="240" width="44" height="48" style="transition-delay:2.4s"/>
-<rect class="win" x="300" y="318" width="64" height="112" style="transition-delay:2.5s"/><rect class="win" x="370" y="318" width="64" height="112" style="transition-delay:2.6s"/><rect class="win" x="500" y="318" width="54" height="112" style="transition-delay:2.7s"/><rect class="win" x="558" y="318" width="54" height="112" style="transition-delay:2.8s"/>
-</g>
-</svg>''' % (palm(150, 250, 1), palm(730, 270, 1), palm(800, 190, -1))
-
-
 def tower_svg():
     """Line-art mid-rise for Orange County (illustrative)."""
     g = ['<rect x="330" y="110" width="220" height="330"/>', '<line x1="40" y1="440" x2="840" y2="440"/>', '<rect x="250" y="210" width="80" height="230"/>', '<rect x="550" y="180" width="90" height="260"/>']
@@ -340,33 +298,3 @@ def tower_svg():
             w.append('<rect class="win" x="%d" y="%d" width="26" height="14" style="transition-delay:%.1fs"/>' % (346 + c * 40, r, 1.2 + (r % 7) * .15 + c * .08))
     return '''<svg viewBox="0 0 880 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g class="draw" fill="none" stroke="#c9a45c" stroke-width="1.3">%s</g><g fill="#c9a45c" opacity=".55">%s</g></svg>''' % (''.join(g), ''.join(w))
-
-
-def map_svg():
-    """Stylised, not-to-scale map of Hyderabad with the Outer Ring Road and our projects."""
-    pins = [
-        ('ameya-by-tattva.html', 'Ameya by Tattva', 'Patancheru · Sansa County', 238, 168, 'start', 16, -26),
-        ('smr-vinay-iconia.html', 'SMR Vinay Iconia', 'Kondapur', 414, 256, 'end', -16, 4),
-        ('vessella-woods.html', 'Vessella Woods', 'Kondapur', 444, 284, 'start', 16, 14),
-        ('orange-county-miyapur.html', 'Orange County', 'Miyapur · sold out', 384, 206, 'start', 16, 2),
-    ]
-    p = ''
-    for i, (href, name, sub, x, y, anchor, dx, dy) in enumerate(pins):
-        p += '''<a href="%s" class="pin" aria-label="%s, %s"><circle class="pulse" cx="%d" cy="%d" r="9" style="animation-delay:%.1fs"/><circle class="dot" cx="%d" cy="%d" r="5.5"/>
-<text class="pl" x="%d" y="%d" text-anchor="%s">%s</text><text x="%d" y="%d" text-anchor="%s">%s</text></a>''' % (
-            href, name, sub, x, y, i * .6, x, y, x + dx, y + dy, anchor, name, x + dx, y + dy + 20, anchor, sub)
-    marks = [('Gachibowli', 372, 340), ('HITEC City', 486, 262), ('Financial District', 336, 372), ('Charminar', 566, 392), ('RGI Airport', 520, 598)]
-    m = ''.join('<circle cx="%d" cy="%d" r="2.5" fill="#8d8574"/><text class="sm" x="%d" y="%d">%s</text>' % (x, y, x + 9, y + 4, t) for t, x, y in marks)
-    return '''<svg viewBox="130 70 780 590" role="img" aria-labelledby="maptitle">
-<title id="maptitle">Map of Hyderabad showing the Outer Ring Road and the locations of Ameya by Tattva, SMR Vinay Iconia, Vessella Woods and Orange County. Not to scale.</title>
-<g class="draw" fill="none">
-<circle cx="520" cy="360" r="252" stroke="#c9a45c" stroke-width="1.6" stroke-dasharray="1 0"/>
-<circle cx="520" cy="360" r="150" stroke="rgba(201,164,92,.25)" stroke-width="1"/>
-<path d="M520 360 L120 120 M520 360 L880 110 M520 360 L540 660 M520 360 L960 420 M520 360 L60 470" stroke="rgba(201,164,92,.16)" stroke-width="1"/>
-
-</g>
-<text class="sm" x="520" y="96" text-anchor="middle">Outer Ring Road</text>
-<ellipse cx="552" cy="326" rx="16" ry="10" fill="rgba(120,160,200,.3)"/><text class="sm" x="574" y="330">Hussain Sagar</text>
-%s%s
-<text class="sm" x="900" y="650" text-anchor="end">Not to scale</text>
-</svg>''' % (m, p)

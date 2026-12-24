@@ -1,0 +1,408 @@
+[
+{
+"plot": 228,
+"facing": "East",
+"ground": 1165,
+"first": 1165,
+"second": 913,
+"total": 3243,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/228-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/228-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/228-east-second.webp"
+}
+]
+},
+{
+"plot": 238,
+"facing": "East",
+"ground": 1190,
+"first": 1190,
+"second": 922,
+"total": 3302,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/238-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/238-east-first.webp"
+}
+]
+},
+{
+"plot": 244,
+"facing": "East",
+"ground": 1216,
+"first": 1216,
+"second": 958,
+"total": 3390,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/244-east-ground.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/244-east-second.webp"
+}
+]
+},
+{
+"plot": 265,
+"facing": "East",
+"ground": 1321,
+"first": 1321,
+"second": 990,
+"total": 3632,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/265-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/265-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/265-east-second.webp"
+}
+]
+},
+{
+"plot": 266,
+"facing": "East",
+"ground": 1337,
+"first": 1337,
+"second": 990,
+"total": 3664,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/266-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/266-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/266-east-second.webp"
+}
+]
+},
+{
+"plot": 285,
+"facing": "East",
+"ground": 1317,
+"first": 1317,
+"second": 1012,
+"total": 3646,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/285-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/285-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/285-east-second.webp"
+}
+]
+},
+{
+"plot": 316,
+"facing": "East",
+"ground": 1487,
+"first": 1487,
+"second": 1116,
+"total": 4090,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/316-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/316-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/316-east-second.webp"
+}
+]
+},
+{
+"plot": 319,
+"facing": "East",
+"ground": 1507,
+"first": 1507,
+"second": 1132,
+"total": 4146,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/319-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/319-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/319-east-second.webp"
+}
+]
+},
+{
+"plot": 320,
+"facing": "East",
+"ground": 1507,
+"first": 1507,
+"second": 1132,
+"total": 4146,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/320-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/320-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/320-east-second.webp"
+}
+]
+},
+{
+"plot": 330,
+"facing": "East",
+"ground": 1507,
+"first": 1507,
+"second": 1132,
+"total": 4146,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/330-east-ground.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/330-east-second.webp"
+}
+]
+},
+{
+"plot": 340,
+"facing": "East",
+"ground": 1626,
+"first": 1626,
+"second": 1215,
+"total": 4467,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/340-east-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/340-east-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/340-east-second.webp"
+}
+]
+},
+{
+"plot": 238,
+"facing": "West",
+"ground": 1192,
+"first": 1192,
+"second": 887,
+"total": 3271,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/238-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/238-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/238-west-second.webp"
+}
+]
+},
+{
+"plot": 240,
+"facing": "West",
+"ground": 1189,
+"first": 1189,
+"second": 884,
+"total": 3262,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/240-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/240-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/240-west-second.webp"
+}
+]
+},
+{
+"plot": 256,
+"facing": "West",
+"ground": 1300,
+"first": 1300,
+"second": 984,
+"total": 3584,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/256-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/256-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/256-west-second.webp"
+}
+]
+},
+{
+"plot": 260,
+"facing": "West",
+"ground": 1311,
+"first": 1311,
+"second": 988,
+"total": 3610,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/260-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/260-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/260-west-second.webp"
+}
+]
+},
+{
+"plot": 285,
+"facing": "West",
+"ground": 1320,
+"first": 1320,
+"second": 1053,
+"total": 3693,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/285-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/285-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/285-west-second.webp"
+}
+]
+},
+{
+"plot": 316,
+"facing": "West",
+"ground": 1506,
+"first": 1506,
+"second": 1247,
+"total": 4259,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/316-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/316-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/316-west-second.webp"
+}
+]
+},
+{
+"plot": 320,
+"facing": "West",
+"ground": 1516,
+"first": 1516,
+"second": 1208,
+"total": 4240,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/320-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/320-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/320-west-second.webp"
+}
+]
+},
+{
+"plot": 325,
+"facing": "West",
+"ground": 1516,
+"first": 1516,
+"second": 1208,
+"total": 4240,
+"views": [
+{
+"label": "Ground floor",
+"src": "assets/plans/woods/325-west-ground.webp"
+},
+{
+"label": "First floor",
+"src": "assets/plans/woods/325-west-first.webp"
+},
+{
+"label": "Second floor",
+"src": "assets/plans/woods/325-west-second.webp"
+}
+]
+}
+]
